@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DGD CRM">
+<title>DGD CRM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);
+  -webkit-touch-callout:none;}
+body{font-family:-apple-system,sans-serif;background:#f4f7fa;
+  color:#1a1a2e;font-size:14px;padding-bottom:20px;
+  min-height:100vh;overflow-x:hidden;}
+
+/* iOS SAFARI FIX — cursor:pointer activa los eventos touch */
+button,a,[onclick]{cursor:pointer;}
+.tab,.stat,.fc,.card,.eb,.btn,.eacts button{
+  cursor:pointer;
+  -webkit-user-select:none;user-select:none;}
+
+.ah{background:#0d4f7c;padding:12px 14px 10px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.logo{color:#fff;font-size:17px;font-weight:700;}
+.logo span{color:#90e0ef;font-size:11px;font-weight:400;display:block;}
+.bn{background:rgba(255,255,255,.2);color:#fff;font-size:11px;
+  font-weight:700;padding:3px 10px;border-radius:20px;}
+.sw{position:relative;}
+.sw input{width:100%;padding:9px 34px 9px 12px;border-radius:8px;
+  border:none;font-size:14px;background:#fff;color:#1a1a2e;outline:none;
+  -webkit-appearance:none;}
+
+.tabs{display:flex;gap:6px;padding:8px 14px;overflow-x:auto;
+  background:#fff;border-bottom:1px solid #e2e8f0;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:7px 14px;border-radius:20px;
+  border:1.5px solid #e2e8f0;font-size:13px;font-weight:600;
+  white-space:nowrap;background:#fff;color:#64748b;
+  min-height:36px;display:flex;align-items:center;gap:4px;}
+.tab.act{background:#0d4f7c;color:#fff;border-color:#0d4f7c;}
+.tc{border-radius:10px;padding:1px 6px;font-size:10px;margin-left:2px;}
+.tab.act .tc{background:rgba(255,255,255,.25);}
+.tab:not(.act) .tc{background:#e2e8f0;color:#64748b;}
+
+.sb{display:grid;grid-template-columns:repeat(4,1fr);
+  gap:6px;padding:8px 12px;background:#fff;
+  border-bottom:1px solid #e2e8f0;}
+.stat{text-align:center;padding:7px 4px;border-radius:8px;
+  min-height:52px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;}
+.sn{font-size:20px;font-weight:700;line-height:1;}
+.sl{font-size:9px;margin-top:2px;line-height:1.2;}
+.sv{background:#d4edda;} .sv .sn{color:#1e8449;} .sv .sl{color:#1e8449;}
+.sa{background:#dbeeff;} .sa .sn{color:#0d4f7c;} .sa .sl{color:#0d4f7c;}
+.sn2{background:#fce9c8;} .sn2 .sn{color:#d35400;} .sn2 .sl{color:#d35400;}
+.sr{background:#fce4d6;} .sr .sn{color:#c0392b;} .sr .sl{color:#c0392b;}
+
+.fr{display:flex;gap:6px;padding:8px 12px;background:#fff;
+  border-bottom:1px solid #e2e8f0;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.fr::-webkit-scrollbar{display:none;}
+.fc{flex-shrink:0;padding:6px 12px;border-radius:20px;
+  border:1.5px solid #e2e8f0;font-size:12px;font-weight:600;
+  background:#fff;color:#64748b;white-space:nowrap;
+  min-height:34px;display:flex;align-items:center;}
+.fc.fca{background:#c0392b;color:#fff;border-color:#c0392b;}
+.fc.fcb{background:#0d4f7c;color:#fff;border-color:#0d4f7c;}
+
+.list{padding:10px 12px;display:flex;flex-direction:column;gap:8px;}
+
+.card{background:#fff;border-radius:10px;
+  border:1px solid #e2e8f0;border-left:4px solid #e2e8f0;
+  overflow:hidden;}
+.vp{border-left-color:#1e8449;} .vs{border-left-color:#e6a817;}
+.vm{border-left-color:#1a7abf;} .vx{border-left-color:#c0392b;}
+
+.ct{display:flex;align-items:flex-start;justify-content:space-between;
+  padding:10px 12px 5px;gap:8px;}
+.cn{font-size:13px;font-weight:700;line-height:1.3;flex:1;color:#1a1a2e;}
+.cbg{font-size:10px;font-weight:700;padding:4px 8px;border-radius:12px;
+  white-space:nowrap;flex-shrink:0;}
+.bp{background:#d4edda;color:#1e8449;}
+.bs{background:#fff9c4;color:#856404;}
+.bm{background:#dbeeff;color:#0d4f7c;}
+.bx{background:#fce4d6;color:#c0392b;}
+.bn2{background:#f0f0f0;color:#64748b;}
+
+.cm{padding:0 12px 5px;display:flex;flex-wrap:wrap;gap:5px;
+  font-size:11px;color:#64748b;}
+.zc{background:#f4f7fa;border-radius:6px;padding:2px 7px;font-weight:600;}
+.ptag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;}
+.pth{background:#fce4d6;color:#c0392b;}
+.ptp{background:#fff9c4;color:#856404;}
+.pto{background:#d4edda;color:#1e8449;}
+
+.cbot{padding:5px 12px 8px;display:flex;flex-wrap:wrap;
+  gap:6px;font-size:11px;color:#64748b;
+  background:#f8f9fa;border-top:1px solid #f0f0f0;}
+.ic{display:flex;align-items:center;gap:3px;}
+.imp{color:#1e8449;font-weight:700;}
+
+/* MODAL — usando position:fixed correctamente para iOS */
+.ov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;
+  background:rgba(0,0,0,.5);z-index:500;
+  align-items:flex-end;justify-content:center;
+  -webkit-overflow-scrolling:touch;}
+.ov.show{display:flex;}
+.pan{background:#fff;width:100%;max-width:560px;
+  border-radius:20px 20px 0 0;max-height:92vh;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding-bottom:env(safe-area-inset-bottom,20px);}
+.drag{width:40px;height:4px;background:#e2e8f0;
+  border-radius:2px;margin:12px auto 0;}
+.ph{padding:10px 16px;border-bottom:1px solid #e2e8f0;
+  position:sticky;top:0;background:#fff;z-index:5;}
+.pnm{font-size:16px;font-weight:700;margin-bottom:2px;
+  color:#1a1a2e;line-height:1.3;}
+.psb{font-size:11px;color:#64748b;}
+.pb{padding:14px 16px 30px;}
+
+.stit{font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:#64748b;margin:14px 0 8px;}
+.stit:first-child{margin-top:0;}
+
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.eb{padding:12px 8px;border-radius:8px;border:2px solid #e2e8f0;
+  font-size:12px;font-weight:700;text-align:center;
+  background:#fff;color:#64748b;line-height:1.4;
+  min-height:48px;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:2px;}
+.ep{background:#d4edda;border-color:#1e8449;color:#1e8449;}
+.es{background:#fff9c4;border-color:#e6a817;color:#856404;}
+.em{background:#dbeeff;border-color:#1a7abf;color:#0d4f7c;}
+.ex2{background:#fce4d6;border-color:#c0392b;color:#c0392b;}
+
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.fi{display:flex;flex-direction:column;gap:4px;}
+.fi label{font-size:11px;font-weight:600;color:#64748b;}
+.fi input,.fi select,.fi textarea{
+  padding:10px;border-radius:8px;border:1.5px solid #e2e8f0;
+  font-size:14px;background:#fff;color:#1a1a2e;outline:none;
+  width:100%;font-family:inherit;-webkit-appearance:none;
+  min-height:42px;}
+.fi input:focus,.fi select:focus{border-color:#1a7abf;}
+.fi textarea{resize:none;min-height:80px;}
+.iw{position:relative;}
+.eu{position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  font-weight:700;color:#1e8449;font-size:14px;pointer-events:none;}
+.iw input{padding-left:22px;color:#1e8449;font-weight:700;}
+
+.ir{display:flex;gap:10px;padding:8px 0;
+  border-bottom:1px solid #f0f0f0;font-size:13px;}
+.ir:last-child{border:none;}
+.ii{font-size:18px;flex-shrink:0;}
+.iv{flex:1;line-height:1.4;color:#1a1a2e;}
+.iv small{color:#64748b;font-size:11px;display:block;}
+
+.hit{background:#f8f9fa;border-radius:8px;padding:8px 10px;margin-bottom:6px;}
+.htop{display:flex;justify-content:space-between;margin-bottom:3px;}
+.hdt{font-size:10px;color:#64748b;font-weight:600;}
+.him{font-size:11px;font-weight:700;color:#1e8449;}
+.hes{font-size:11px;font-weight:700;margin-bottom:3px;color:#1a1a2e;}
+.hno{font-size:12px;color:#444;}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+.btn{padding:14px;border-radius:8px;border:none;font-size:14px;
+  font-weight:700;text-align:center;min-height:48px;
+  display:flex;align-items:center;justify-content:center;gap:6px;}
+.bsv{background:#0d4f7c;color:#fff;grid-column:1/-1;}
+.bcl{background:#d4edda;color:#1e8449;}
+.bwa{background:#d4edda;color:#1e8449;}
+.bex{background:#fce9c8;color:#d35400;grid-column:1/-1;}
+.bcl2{background:#f0f0f0;color:#64748b;grid-column:1/-1;}
+
+/* EXPORT MODAL */
+.eov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;
+  background:rgba(0,0,0,.5);z-index:600;
+  align-items:center;justify-content:center;padding:16px;}
+.eov.show{display:flex;}
+.ebox{background:#fff;border-radius:16px;padding:20px;
+  width:100%;max-width:480px;max-height:80vh;overflow-y:auto;}
+.ebox h3{font-size:15px;font-weight:700;margin-bottom:12px;color:#0d4f7c;}
+.etxt{background:#f8f9fa;border-radius:8px;padding:12px;
+  font-size:12px;line-height:1.6;white-space:pre-wrap;
+  font-family:monospace;max-height:45vh;overflow-y:auto;
+  border:1px solid #e2e8f0;color:#444;}
+.ea{display:flex;gap:8px;margin-top:12px;}
+.ea button{flex:1;padding:12px;border-radius:8px;border:none;
+  font-size:13px;font-weight:700;min-height:44px;}
+.ec{background:#0d4f7c;color:#fff;}
+.ew{background:#25d366;color:#fff;}
+.ecl{background:#f0f0f0;color:#64748b;}
+
+.empty{text-align:center;padding:40px 20px;color:#64748b;font-size:14px;}
+.tst{position:fixed;bottom:30px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:rgba(20,20,20,.9);color:#fff;
+  padding:10px 20px;border-radius:20px;
+  font-size:13px;font-weight:600;opacity:0;
+  transition:.3s;z-index:999;white-space:nowrap;pointer-events:none;}
+.tst.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="ah">
+  <div class="ht">
+    <div class="logo">DGD CRM<span>Diagod Grup · Agenda Comercial</span></div>
+    <div class="bn" id="bn">158</div>
+  </div>
+  <div class="sw">
+    <input id="srch" type="search" placeholder="Buscar cliente o ciudad..."
+      oninput="rl()" autocomplete="off" autocorrect="off" autocapitalize="off">
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab act" onclick="sz('todas',this)">Todas <span class="tc">158</span></div>
+  <div class="tab" onclick="sz('Zona 1 — Lleida',this)">📍 Lleida <span class="tc">42</span></div>
+  <div class="tab" onclick="sz('Zona 2 — Tarragona',this)">📍 Tarragona <span class="tc">42</span></div>
+  <div class="tab" onclick="sz('Zona 3 — Barcelona Sur',this)">📍 BCN Sur <span class="tc">25</span></div>
+  <div class="tab" onclick="sz('Zona 4 — Barcelona Ciudad',this)">📍 BCN Ciudad <span class="tc">33</span></div>
+  <div class="tab" onclick="sz('Zona 5 — Resto España',this)">📍 Resto <span class="tc">16</span></div>
+</div>
+
+<div class="sb">
+  <div class="stat sv" onclick="tf('pedido')">
+    <div class="sn" id="stp">0</div><div class="sl">Con pedido</div>
+  </div>
+  <div class="stat sa" onclick="tf('stock')">
+    <div class="sn" id="sts">0</div><div class="sl">Stock OK</div>
+  </div>
+  <div class="stat sn2" onclick="tf('muestrario')">
+    <div class="sn" id="stm">0</div><div class="sl">Muestrario</div>
+  </div>
+  <div class="stat sr" onclick="tf('ninguna')">
+    <div class="sn" id="stn">0</div><div class="sl">Sin visitar</div>
+  </div>
+</div>
+
+<div class="fr">
+  <div class="fc" id="fch" onclick="th()">📅 Visitar hoy</div>
+  <div class="fc" id="fcs" onclick="ts2()">📆 Esta semana</div>
+  <div class="fc" onclick="exS()">📤 Exportar semana</div>
+</div>
+
+<div class="list" id="clist"></div>
+
+<!-- DETAIL MODAL -->
+<div class="ov" id="ov">
+<div class="pan" id="pan">
+  <div class="drag"></div>
+  <div class="ph">
+    <div class="pnm" id="pnm"></div>
+    <div class="psb" id="psb"></div>
+  </div>
+  <div class="pb">
+
+    <div class="stit">📋 Resultado de la visita</div>
+    <div class="eg">
+      <div class="eb" id="ebp" onclick="se('pedido')">🟢<br>Con pedido</div>
+      <div class="eb" id="ebs" onclick="se('stock')">🟡<br>Stock OK</div>
+      <div class="eb" id="ebm" onclick="se('muestrario')">🔵<br>Muestrario</div>
+      <div class="eb" id="ebx" onclick="se('pendiente')">🔴<br>Pendiente</div>
+    </div>
+
+    <div class="stit">💰 Importe del pedido</div>
+    <div class="fi iw">
+      <span class="eu">€</span>
+      <input type="number" id="dimp" placeholder="0.00" step="0.01" min="0" inputmode="decimal">
+    </div>
+
+    <div class="stit">📅 Planificación</div>
+    <div class="r2">
+      <div class="fi"><label>Fecha visita</label><input type="date" id="dfe"></div>
+      <div class="fi"><label>Hora</label><input type="time" id="dho"></div>
+    </div>
+    <div class="r2">
+      <div class="fi"><label>Próxima visita</label><input type="date" id="dpr"></div>
+      <div class="fi"><label>Día habitual</label>
+        <select id="ddi">
+          <option value="">Sin definir</option>
+          <option>Lunes</option><option>Martes</option>
+          <option>Miércoles</option><option>Jueves</option><option>Viernes</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stit">📝 Notas</div>
+    <div class="fi">
+      <textarea id="dno" placeholder="Qué se habló, qué pidió, próximos pasos..."></textarea>
+    </div>
+
+    <div class="stit">📞 Contacto</div>
+    <div id="din"></div>
+
+    <div class="acts">
+      <button class="btn bcl" onclick="lm()">📞 Llamar</button>
+      <button class="btn bwa" onclick="wa()">💬 WhatsApp</button>
+      <button class="btn bsv" onclick="grd()">💾 Guardar visita</button>
+      <button class="btn bex" onclick="exC()">📤 Exportar ficha cliente</button>
+      <button class="btn bcl2" onclick="cd()">✕ Cerrar</button>
+    </div>
+
+    <div id="hw" style="display:none">
+      <div class="stit" style="margin-top:16px">🕐 Historial</div>
+      <div id="hist"></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="eov" id="eov">
+<div class="ebox">
+  <h3 id="ett"></h3>
+  <div class="etxt" id="etx"></div>
+  <div class="ea">
+    <button class="ec" onclick="cp()">📋 Copiar</button>
+    <button class="ew" onclick="ew2()">💬 WhatsApp</button>
+    <button class="ecl" onclick="ce2()">Cerrar</button>
+  </div>
+</div>
+</div>
+
+<div class="tst" id="tst"></div>
+
+<script>
+var C=[{"id":358,"nombre":"ADATT DENTAL SLP","dir":"PERE TARRES I DOMENEC, 9 BAJOS","cp":"","pob":"BARCELONA","prov":"BARCELONA","tel":"933405400","zona":"Zona 4 — Barcelona Ciudad"},{"id":339,"nombre":"ALMAR DENTAL SL","dir":"CARRETERA LLEIDA, 20.","cp":"25740.0","pob":"PONTS","prov":"LLEIDA","tel":"938051994","zona":"Zona 1 — Lleida"},{"id":453,"nombre":"Art Studio Dental ASD SL","dir":"C/ PUIG DEL MOLI Nº 6 PLA 3ª  PUERTA 1","cp":"17248.0","pob":"CASTELL D'ARO/PLATA D'ARO SAGA","prov":"GIRONA","tel":"614258852","zona":"Zona 4 — Barcelona Ciudad"},{"id":401,"nombre":"BALTADENT SLP","dir":"AV/ PAISOS CATALANS, 21 -23 BAJOS - LOCAL 1.","cp":"25600.0","pob":"BALAGUER","prov":"LLEIDA","tel":"973451444","zona":"Zona 1 — Lleida"},{"id":468,"nombre":"BARBARA DURAN ROJAS","dir":"AVD CATALUNYA Nº 2 1º 3ª","cp":"43830.0","pob":"TORREDEMBARRA","prov":"TARRAGONA","tel":"977641617","zona":"Zona 2 — Tarragona"},{"id":459,"nombre":"BIODENTALLOC CLINIC SL","dir":"MARIA AURELIA CAPMANY 8-4 48","cp":"43204.0","pob":"REUS","prov":"TARRAGONA","tel":"680108203","zona":"Zona 2 — Tarragona"},{"id":318,"nombre":"BORCAR 2019 SLP","dir":"CALLE TRANSVERSAL, 9 BAJOS, LOCAL 2.-.","cp":"43700.0","pob":"VENDRELL (EL)","prov":"TARRAGONA","tel":"977275133","zona":"Zona 2 — Tarragona"},{"id":394,"nombre":"CARIDAD PAULINA PADILLA ALCAINA","dir":"C/ ALCALDE JOAN BERTRAN, 30","cp":"43202.0","pob":"REUS","prov":"TARRAGONA","tel":"977327162","zona":"Zona 2 — Tarragona"},{"id":352,"nombre":"CARLA TETIEVSKY","dir":"PASSEIG BAPTISTA DE LA SALLE 8","cp":"43850.0","pob":"CAMABRILS","prov":"TARRAGONA","tel":"638864524","zona":"Zona 2 — Tarragona"},{"id":361,"nombre":"CARLOS ESPEJO IGLESIAS","dir":"Rambla Nova, 26 28, 4º2ª","cp":"43003.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"977224367","zona":"Zona 2 — Tarragona"},{"id":296,"nombre":"CARLOS MICHELLON CHLOPUS","dir":"C/ DOCTOR ROBER 16-18 11 1ª","cp":"43700.0","pob":"EL VENDRELL","prov":"TARRAGONA","tel":"977664460","zona":"Zona 2 — Tarragona"},{"id":386,"nombre":"CASROM DENTAL SL","dir":"C/ JOAN MARAGALL, 7. 3º 2ª","cp":"25300.0","pob":"TARREGA","prov":"LLEIDA","tel":"977661380","zona":"Zona 1 — Lleida"},{"id":366,"nombre":"CECILIA DIAZ ARTIGAS","dir":"AVD BAIX CAMP Nº 20 3º 1ª","cp":"43850.0","pob":"CAMBRILS","prov":"TARRAGONA","tel":"977791644","zona":"Zona 2 — Tarragona"},{"id":442,"nombre":"CENTRE DENTAL CLAUMAR SL","dir":"C/TAQUIGRAF GARRIGA 32","cp":"8292.0","pob":"ESPARRAGUERA","prov":"BARCELONA","tel":"938254065","zona":"Zona 3 — Barcelona Sur"},{"id":325,"nombre":"CENTRE DENTAL FALCO-DE PEÑA SOCIEDAD LIMITADA","dir":"RAMBLA DEL PRAT, 3.","cp":"43881.0","pob":"CUNIT","prov":"TARRAGONA","tel":"977916529","zona":"Zona 2 — Tarragona"},{"id":315,"nombre":"CENTRE DENTAL MARCE I SAGARRA SLP","dir":"C/ CALAF, 9 LOCAL PLANTA BAJA.","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938067904","zona":"Zona 3 — Barcelona Sur"},{"id":235,"nombre":"CENTRE D'ODONTOLOGIA INTEGRADA DE LA RIBERA DE SIO SL","dir":"AVDA AGUSTI ROS 5, 1º 2ª,","cp":"25310.0","pob":"AGRAMUNT","prov":"LLEIDA","tel":"973390140","zona":"Zona 1 — Lleida"},{"id":349,"nombre":"CENTRE ODONTOLOGIC RIBERA I ASSOCIATS SLP","dir":"PLAÇA  CAMP DEL CODINA, Nº  7 1 Planta","cp":"25700.0","pob":"SEU D'URGELL (LA)","prov":"LLEIDA","tel":"973350534","zona":"Zona 1 — Lleida"},{"id":439,"nombre":"CENTRO ODONTOLOGICO MAXILOFACIAL SL","dir":"PASEO DE RONDA 85","cp":"25006.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973283028","zona":"Zona 1 — Lleida"},{"id":381,"nombre":"CLAUDIA GASTO CANTONS","dir":"PASSEIG DE L'ESTACIO 51","cp":"25600.0","pob":"BALAGUER","prov":"LLEIDA","tel":"973443639","zona":"Zona 1 — Lleida"},{"id":397,"nombre":"CLAUDIA ROMO BLANCO","dir":"CARRER DE LA MURALLA 44 2º 1ª","cp":"43830.0","pob":"TORREDEMBARRA","prov":"TARRAGONA","tel":"661047454","zona":"Zona 2 — Tarragona"},{"id":429,"nombre":"CLINICA DENTAL ANOIA SL","dir":"C/ DE CAPELLADES 37 BAIXOS","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938051563","zona":"Zona 3 — Barcelona Sur"},{"id":300,"nombre":"CLINICA DENTAL ARPA BRAVO S.C.P. PROF","dir":"AV D'ESPANYA, Nº 1, 1 3","cp":"25620.0","pob":"TREMP","prov":"LLEIDA","tel":"973652736","zona":"Zona 1 — Lleida"},{"id":423,"nombre":"CLINICA DENTAL BALLESTER","dir":"C/ DOCTOR REIG Nº 64","cp":"8840.0","pob":"VILADECANS","prov":"BARCELONA","tel":"611777333","zona":"Zona 4 — Barcelona Ciudad"},{"id":390,"nombre":"CLINICA DENTAL CIRBIAN SL","dir":"CALLE SANT XAVIER, 27 1º 2º.","cp":"43700.0","pob":"VENDRELL (EL)","prov":"TARRAGONA","tel":"977660044","zona":"Zona 2 — Tarragona"},{"id":450,"nombre":"CLINICA DENTAL DE LLEIDA SLP","dir":"C/ ANSELM CLAVER 14 ENT","cp":"25007.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973236995","zona":"Zona 1 — Lleida"},{"id":344,"nombre":"CLINICA DENTAL DR. GRANELL SOCIEDAD LIMITADA","dir":"PARQUE DE LA RIERA, 1 1º 2º.","cp":"43480.0","pob":"VILA-SECA","prov":"TARRAGONA","tel":"699876864","zona":"Zona 2 — Tarragona"},{"id":149,"nombre":"CLINICA DENTAL ECHEVERRIA SLP","dir":"RONDA GENERAL MITRE, 174 176PRAL.","cp":"8006.0","pob":"BARCELONA","prov":"BARCELONA","tel":"932124796","zona":"Zona 4 — Barcelona Ciudad"},{"id":473,"nombre":"CLINICA DENTAL FREIXES CORRALE SCP","dir":"AV/ AGUSTI ROS 12 BAIXO","cp":"25310.0","pob":"AGRAMUNT","prov":"LLEIDA","tel":"658898653","zona":"Zona 1 — Lleida"},{"id":419,"nombre":"CLINICA DENTAL GOMEZ LAZARTE SCP","dir":"FUSTER VALLDEPRES I AVD MARIA FORTUNY 2 LOCAL 6","cp":"43204.0","pob":"REUS","prov":"TARRAGONA","tel":"977086853","zona":"Zona 2 — Tarragona"},{"id":437,"nombre":"CLINICA DENTAL GONZALEZ DELCAN SL","dir":"AV/FRANCESC MARIMON  90","cp":"8292.0","pob":"ESPARRAGUERA","prov":"BARCELONA","tel":"627268877","zona":"Zona 3 — Barcelona Sur"},{"id":385,"nombre":"CLINICA DENTAL GRAN DE SANT ANDREU SL","dir":"C/ Gran de Sant Andreu, 291","cp":"8030.0","pob":"SANT ANDREU","prov":"BARCELONA","tel":"937689623","zona":"Zona 4 — Barcelona Ciudad"},{"id":443,"nombre":"CLINICA DENTAL MAXILARES S.L.","dir":"C/Clara Campoamor 2, 1B","cp":"15960.0","pob":"RIBEIRA","prov":"A CORUÑA","tel":"981872481","zona":"Zona 5 — Resto España"},{"id":411,"nombre":"CLINICA DENTAL NOSTRA SEYORA SL","dir":"RANBLA NOSTRA SENYORA 29 2ª","cp":"8720.0","pob":"VILAFRANCA DEL PENEDES","prov":"BARCELONA","tel":"938902618","zona":"Zona 3 — Barcelona Sur"},{"id":399,"nombre":"CLINICA DENTAL PENEDES SL","dir":"RAMBLA NOSTRA SENYORA, 24.","cp":"8720.0","pob":"VILAFRANCA DEL PENEDES","prov":"BARCELONA","tel":"938260098","zona":"Zona 3 — Barcelona Sur"},{"id":412,"nombre":"CLINICA DENTAL PORTA-CORRETGER","dir":"C/LLUIS COMPANYS 31 1º 3ª","cp":"25003.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973282817","zona":"Zona 1 — Lleida"},{"id":451,"nombre":"CLINICA DENTAL PREBOCA","dir":"PASAJE POMPEYO 6 ALT 1","cp":"25006.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973225698","zona":"Zona 1 — Lleida"},{"id":415,"nombre":"CLINICA DENTAL SHEILA ARS SL","dir":"C/ RIEROL DE CAPTUXINS 6","cp":"43500.0","pob":"TORTOSA","prov":"TARRAGONA","tel":"633239429","zona":"Zona 2 — Tarragona"},{"id":441,"nombre":"CLINICA DENTAL ULLDEMOLINS BATET SL","dir":"Plaça Imperial Tarraco Nº2 Esc B1 1º 2ª","cp":"43005.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"977211643","zona":"Zona 2 — Tarragona"},{"id":313,"nombre":"CLINICA GARGALLO SOCIEDAD LIMITADA","dir":"AV/ SANT JORDI XAMFRA, C/ ROSELLA.","cp":"43830.0","pob":"TORREDEMBARRA","prov":"TARRAGONA","tel":"977130615","zona":"Zona 2 — Tarragona"},{"id":320,"nombre":"CLINICAS DENTALES RIACCI SOCIEDAD LIMITADA","dir":"PASSEIG FRANCESC MACIA, 1","cp":"43850.0","pob":"CAMBRILS","prov":"TARRAGONA","tel":"977366648","zona":"Zona 2 — Tarragona"},{"id":469,"nombre":"CODENT HEALTHCARE GROUP OPCP","dir":"GENERAL MITRE 139 ENT 1ª","cp":"8022.0","pob":"BARCELONA","prov":"BARCELONA","tel":"","zona":"Zona 4 — Barcelona Ciudad"},{"id":376,"nombre":"CRISTINA JAMBRINA SIERRA","dir":"C/ MIGIDA 8-10","cp":"8720.0","pob":"VILAFRANCA DEL PENEDES","prov":"BARCELONA","tel":"938172071","zona":"Zona 3 — Barcelona Sur"},{"id":357,"nombre":"DANIEL BRUNO TORRES","dir":"DR PI I MOLIST 39","cp":"8031.0","pob":"BARCELONA","prov":"BARCELONA","tel":"930006393","zona":"Zona 4 — Barcelona Ciudad"},{"id":291,"nombre":"DENTAL ALBANO POLO SOCIEDAD CIVIL PROFESIONAL","dir":"AVENIDA DE LERIDA, 5 ENTLO.","cp":"22400.0","pob":"MONZON","prov":"HUESCA","tel":"974403613","zona":"Zona 1 — Lleida"},{"id":356,"nombre":"DENTAL AMAT DRS. VALENCIA - MONTOYA SL","dir":"PLAZA VIRREI AMAT, 6 1 PTA.1.","cp":"8031.0","pob":"BARCELONA","prov":"BARCELONA","tel":"933586061","zona":"Zona 4 — Barcelona Ciudad"},{"id":438,"nombre":"DENTAL ESPARRAGUERA SL","dir":"SANT JOAN 4-6","cp":"8292.0","pob":"ESPARRAGUERA","prov":"BARCELONA","tel":"937708557","zona":"Zona 3 — Barcelona Sur"},{"id":460,"nombre":"DENTAL MOLLERUSSSA SLP","dir":"FERRER I BUSQUESTS 38 1º 2ª","cp":"25230.0","pob":"MOLLERUSSA","prov":"LLEIDA","tel":"636350566","zona":"Zona 1 — Lleida"},{"id":298,"nombre":"DENTAL PONENT TARREGA SL","dir":"AVENIDA DE LA GENERALITAT, 6 BAJOS.","cp":"25300.0","pob":"TARREGA","prov":"LLEIDA","tel":"973320798","zona":"Zona 1 — Lleida"},{"id":304,"nombre":"DENTAL PONT DE SUERT SLP","dir":"C/ CIUTAT DE LLEIDA, 10 1-3.","cp":"25520.0","pob":"PONT DE SUERT (EL)","prov":"LLEIDA","tel":"973691266","zona":"Zona 1 — Lleida"},{"id":329,"nombre":"DENTAL ROURE SLP","dir":"Av. Alcalde Rovira Roure, 4","cp":"25006.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973223000","zona":"Zona 1 — Lleida"},{"id":387,"nombre":"DENTAL VERDAGUER SLP","dir":"PAS. MOSSEN CINTO VERDAGUER, 106 108 PLANTA BAJA.","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938042111","zona":"Zona 3 — Barcelona Sur"},{"id":455,"nombre":"DENTIST VENDRELL SL","dir":"RAMBLA 16 BAIXOS","cp":"43700.0","pob":"EL VENDRELL","prov":"TARRAGONA","tel":"977182068","zona":"Zona 2 — Tarragona"},{"id":388,"nombre":"DENTSANA MARTORELL SL","dir":"C/ SANT ESTEVE SESROVIRES, 13 LOCAL 2.","cp":"8760.0","pob":"MARTORELL","prov":"BARCELONA","tel":"937754624","zona":"Zona 3 — Barcelona Sur"},{"id":428,"nombre":"DEVOCAR SL","dir":"C/ CATERINA 18 BAIXOS","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938037699","zona":"Zona 3 — Barcelona Sur"},{"id":336,"nombre":"DIEGO QUINTANA AGUILERA","dir":"AVD BALMES 61-69 1º LOCAL 6","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938052969","zona":"Zona 3 — Barcelona Sur"},{"id":430,"nombre":"DOCTORES MARC-IGNASI LAMBERTO SL","dir":"PRAT DE LA RIBA 77","cp":"25004.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973222020","zona":"Zona 1 — Lleida"},{"id":80,"nombre":"DR. ALBERTO SANCHEZ VICARIO SL","dir":"C/ ASTURIAS, 9 1º C.","cp":"33206.0","pob":"GIJON","prov":"ASTURIAS","tel":"B33875873","zona":"Zona 5 — Resto España"},{"id":378,"nombre":"DRA. ROSA VENTURA VENDRELL","dir":"C/ SANT ANTONI 20 BAIXOS","cp":"8770.0","pob":"SANT SADURNI D'ANOIA","prov":"BARCELONA","tel":"938912323","zona":"Zona 3 — Barcelona Sur"},{"id":436,"nombre":"DRES. ANGUIS & CARRASCOSA","dir":"C/ DEL CARDENAL VIDAL I BARRAQUER 9 LOCAL 2","cp":"43005.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"977007068","zona":"Zona 2 — Tarragona"},{"id":462,"nombre":"ELIMS MURCIA SL","dir":"C/ PLATERIA 35","cp":"30001.0","pob":"Murcia","prov":"MURCIA","tel":"744793534","zona":"Zona 5 — Resto España"},{"id":463,"nombre":"ELIMS VALENCIA SL","dir":"GRAN VIA DEL MARQUES DE TURIA 3 L'EIXAMPLE","cp":"46005.0","pob":"VALENCIA","prov":"VALENCIA","tel":"744793534","zona":"Zona 5 — Resto España"},{"id":454,"nombre":"ELISABHET QUEROL","dir":"Avenida constitución 2","cp":"12170.0","pob":"SANT MATEO","prov":"CASTELLON","tel":"646402425","zona":"Zona 5 — Resto España"},{"id":317,"nombre":"ELVIRA DOMINGUEZ GARCIA","dir":"PSG DE L'ESTACIO 5 LOCAL 2","cp":"43800.0","pob":"VALLS","prov":"TARRAGONA","tel":"977602334","zona":"Zona 2 — Tarragona"},{"id":301,"nombre":"ENAGE 2002 SOCIEDAD LIMITADA","dir":"CALLE AMETLLERS 10","cp":"43800.0","pob":"VALLS","prov":"TARRAGONA","tel":"977602937","zona":"Zona 2 — Tarragona"},{"id":308,"nombre":"ENRIQUE PLANA DE VIALA","dir":"RAMBLA SAMA 45 1º1ª","cp":"8800.0","pob":"VILANOVA I LA GELTRU","prov":"BARCELONA","tel":"938153931","zona":"Zona 3 — Barcelona Sur"},{"id":414,"nombre":"ESTIL DENTAL MOLLERUSSA SL","dir":"CARRER PALAU 3 LOCAL 2","cp":"25230.0","pob":"MOLLERUSSA","prov":"LLEIDA","tel":"973604952","zona":"Zona 1 — Lleida"},{"id":409,"nombre":"ESTUDI DENTAL CARRERA SL","dir":"C/ MAJOR 74","cp":"25007.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973268826","zona":"Zona 1 — Lleida"},{"id":64,"nombre":"Esuard Fonsdeviela Vila","dir":"Av. Europa 63","cp":"17487.0","pob":"Girona","prov":"GIRONA","tel":"616072101","zona":"Zona 4 — Barcelona Ciudad"},{"id":416,"nombre":"EULALIA ALEGRET PRINCEP","dir":"C/ DE CERVANTES Nº 23","cp":"43500.0","pob":"TORTOSA","prov":"TARRAGONA","tel":"977442356","zona":"Zona 2 — Tarragona"},{"id":380,"nombre":"FERZI DENTAL SL","dir":"CALLE AMALIA SOLER, 14 BJ.","cp":"8720.0","pob":"VILAFRANCA DEL PENEDES","prov":"BARCELONA","tel":"938915421","zona":"Zona 3 — Barcelona Sur"},{"id":306,"nombre":"GARCIA ROCABAYERA SERVICIOS ODONTOLOGICOS SLP","dir":"C/ ESCORIAL, 3 ! ESC.A P.EN PTA.2.","cp":"8024.0","pob":"BARCELONA","prov":"BARCELONA","tel":"877016042","zona":"Zona 4 — Barcelona Ciudad"},{"id":302,"nombre":"GERARD PALAZON LOPEZ","dir":"Rambla Nova, 111, 3-4","cp":"43001.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"977232136","zona":"Zona 2 — Tarragona"},{"id":420,"nombre":"GRIPFOK","dir":"AVD PIRINEUS Nº 2","cp":"25620.0","pob":"TREMP","prov":"LLEIDA","tel":"973681000","zona":"Zona 1 — Lleida"},{"id":124,"nombre":"GRUPO DEIMPLANT SL","dir":"CALLE ORIENTE 1","cp":"41110.0","pob":"BOLLULLOS DE LA MITACION","prov":"SEVILLA","tel":"635791914","zona":"Zona 5 — Resto España"},{"id":371,"nombre":"HIMILLE LOLA GUTIERREZ CHIALI","dir":"FABRA I PUIG Nº 143 ENTRES 2ª","cp":"","pob":"BARCELONA","prov":"BARCELONA","tel":"933515213","zona":"Zona 4 — Barcelona Ciudad"},{"id":350,"nombre":"INSTITUT DENTAL LA NOGUERA SLP","dir":"AV/ PERE III, 31.","cp":"25600.0","pob":"BALAGUER","prov":"LLEIDA","tel":"973443030","zona":"Zona 1 — Lleida"},{"id":410,"nombre":"IVETH CRUZ QUISPE","dir":"TRAVESERA PASSEIG Nº 2 BAJOS","cp":"25171.0","pob":"ALBATARREC","prov":"LLEIDA","tel":"649873839","zona":"Zona 1 — Lleida"},{"id":355,"nombre":"J. ANMELLA VALMAÑA","dir":"RIERA DE SANT ANDREU 72-76","cp":"8030.0","pob":"BARCELONA","prov":"BARCELONA","tel":"933452041","zona":"Zona 4 — Barcelona Ciudad"},{"id":402,"nombre":"JAIME LLENA BLASCO SL","dir":"CALLE GANDUXER 47","cp":"8021.0","pob":"BARCELONA","prov":"BARCELONA","tel":"932012511","zona":"Zona 4 — Barcelona Ciudad"},{"id":362,"nombre":"JAQUELINA DEPOMPA","dir":"C/NAVARRA 68","cp":"8320.0","pob":"MASNOU (EL)","prov":"BARCELONA","tel":"935403037","zona":"Zona 4 — Barcelona Ciudad"},{"id":307,"nombre":"JAVA TRES BUSINESS SL","dir":"C/ SANTA BARBARA, 11 - LOCAL.","cp":"22400.0","pob":"MONZON","prov":"HUESCA","tel":"974567055","zona":"Zona 1 — Lleida"},{"id":367,"nombre":"JAVIER DIAZ MOLINA","dir":"C/ NEOPATRIA 86","cp":"8030.0","pob":"BARCELONA","prov":"BARCELONA","tel":"933466360","zona":"Zona 4 — Barcelona Ciudad"},{"id":417,"nombre":"JOAN PIÑOL VALMAÑA","dir":"AVD/ CATALUNYA 76 BAIXOS","cp":"43500.0","pob":"TORTOSA","prov":"TARRAGONA","tel":"977504124","zona":"Zona 2 — Tarragona"},{"id":328,"nombre":"JOSE RAMON HERRERO FUERTES","dir":"Av. Ntra. Sra. del Pilar, 4, 1ºC-D,","cp":"22400.0","pob":"MONZON","prov":"HUESCA","tel":"974402155","zona":"Zona 1 — Lleida"},{"id":424,"nombre":"JOSEP MARIA FARRE POCALLET","dir":"C/SEGRIA 29 BAIXOS","cp":"25006.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973237090","zona":"Zona 1 — Lleida"},{"id":434,"nombre":"JOSEP QUI FONTANALS","dir":"PRAT DE LA RIBA 20 1ª","cp":"25004.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973238603","zona":"Zona 1 — Lleida"},{"id":287,"nombre":"JUAN INGNACIO ECHEVARRIA GARCIA","dir":"AVD CATALUÑA 24","cp":"25300.0","pob":"TARREGA","prov":"LLEIDA","tel":"973312434","zona":"Zona 1 — Lleida"},{"id":354,"nombre":"JUDIT PAPASEIT SANCHEZ","dir":"C/ BARCELONA 27","cp":"43740.0","pob":"MORA D'EBRE","prov":"TARRAGONA","tel":"977414245","zona":"Zona 2 — Tarragona"},{"id":340,"nombre":"JULIO NOGUERA RUIZ","dir":"Carrer d'Euzkadi, 6","cp":"25005.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973850001","zona":"Zona 1 — Lleida"},{"id":395,"nombre":"LA MORENETA CENTRE ODONTOLOGIC SL","dir":"CALLE DEL MOLI, 1 BJ PTA.5.","cp":"8788.0","pob":"VILANOVA DEL CAMI","prov":"BARCELONA","tel":"625484097","zona":"Zona 3 — Barcelona Sur"},{"id":342,"nombre":"LAURA RUIZ MATA","dir":"AVD/ VILANOVA 2A BAJOS","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938040217","zona":"Zona 3 — Barcelona Sur"},{"id":364,"nombre":"LOIDA CARRASCO DIAZ","dir":"C/ GIRONA 101 ENTRESUELO 1º","cp":"8009.0","pob":"BARCELONA","prov":"BARCELONA","tel":"609098415","zona":"Zona 4 — Barcelona Ciudad"},{"id":332,"nombre":"LOREDANA BALBO","dir":"CRTA ST LLORENS DE MORUNYS 8 BAJOS","cp":"25280.0","pob":"SOLSONA","prov":"LLEIDA","tel":"973484278","zona":"Zona 1 — Lleida"},{"id":407,"nombre":"LOURDES GAVALDA ARES","dir":"C/ ADRIA D'UTRECHT Nº 5 BAIXOS","cp":"43500.0","pob":"TORTOSA","prov":"TARRAGONA","tel":"977511211","zona":"Zona 2 — Tarragona"},{"id":421,"nombre":"LOZANO Y FRAILE SL","dir":"Calle Armengual De La Mota, 17","cp":"29007.0","pob":"MALAGA","prov":"MALAGA","tel":"952334460","zona":"Zona 5 — Resto España"},{"id":71,"nombre":"MADSKIN SL","dir":"C/ GENERAL CASTAÑOS, 5 - 1º -D.","cp":"28004.0","pob":"MADRID","prov":"MADRID","tel":"650289559","zona":"Zona 5 — Resto España"},{"id":408,"nombre":"MARI LUZ ALEGRE GIL","dir":"C/ MARTIRIS DE 1640 7 BAIXOS","cp":"43500.0","pob":"TORTOSA","prov":"TARRAGONA","tel":"977443310","zona":"Zona 2 — Tarragona"},{"id":119,"nombre":"Maria Angeles Garcia Pagola","dir":"Avd. Mejico 10. Portal 5-2D.","cp":"11405.0","pob":"JEREZ DE LA FRONTERA","prov":"CADIZ","tel":"680216019","zona":"Zona 5 — Resto España"},{"id":330,"nombre":"MARIA ASUNCION ARIÑO COLOMINA","dir":"Av. Cortes de Aragón, 10","cp":"22400.0","pob":"MONZON","prov":"HUESCA","tel":"974401660","zona":"Zona 1 — Lleida"},{"id":403,"nombre":"MARIA ELA RODRIGUEZ AGULA","dir":"PI I MARGALL Nº 28","cp":"25004.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973249212","zona":"Zona 1 — Lleida"},{"id":338,"nombre":"MARIA GIMENA NANDE CASTAÑO","dir":"C/ Sugranyes,4 Local 2","cp":"8028.0","pob":"BARCELONA","prov":"BARCELONA","tel":"930296191","zona":"Zona 4 — Barcelona Ciudad"},{"id":289,"nombre":"MARIA JOSE CEPERUELO SANCHEZ","dir":"PG. LLUIS COMPANYS 4","cp":"43850.0","pob":"CMABRILS","prov":"TARRAGONA","tel":"977363921","zona":"Zona 2 — Tarragona"},{"id":322,"nombre":"MARIA JOSE CLOLS FERRER","dir":"VIA AGUSTA 17 LOCAL 1","cp":"43840.0","pob":"SAOLU","prov":"TARRAGONA","tel":"977384128","zona":"Zona 2 — Tarragona"},{"id":310,"nombre":"MARIA TERESA GRAELL BIGATA","dir":"C/ BISBE IGLESIAS NAVARRRI 15","cp":"25700.0","pob":"LA SEU D'URGELL","prov":"LLEIDA","tel":"973351860","zona":"Zona 1 — Lleida"},{"id":348,"nombre":"MASSIRONI MOR COMPANY SL","dir":"C/ BOFARULL, 13.","cp":"8027.0","pob":"BARCELONA","prov":"BARCELONA","tel":"930389277","zona":"Zona 4 — Barcelona Ciudad"},{"id":456,"nombre":"MERÇE BELLOSTA GARCIA","dir":"ALBERT ROSAS 4","cp":"8197.0","pob":"SAN CUGAT DEL VALLES","prov":"BARCELONA","tel":"935891156","zona":"Zona 4 — Barcelona Ciudad"},{"id":377,"nombre":"MERCEDES GOMEZ ADILLON","dir":"AVD CATALUNYA 5 1º 3ª","cp":"25002.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973283993","zona":"Zona 1 — Lleida"},{"id":467,"nombre":"MESTRE SOLANES DENTAL SCP","dir":"SANTA LLUCIA 5","cp":"8788.0","pob":"VILANOVA DEL CAMI","prov":"BARCELONA","tel":"647148517","zona":"Zona 3 — Barcelona Sur"},{"id":433,"nombre":"MONICA MEDINA LIJERO","dir":"C/ CASTELLO 3","cp":"8770.0","pob":"SANT SADURNI D'ANOIA","prov":"BARCELONA","tel":"938914114","zona":"Zona 3 — Barcelona Sur"},{"id":319,"nombre":"MONPI DENTAL SL","dir":"C/ CORREGIDOR ESCOFET, 18 -20 BAIXOS.","cp":"25005.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973225654","zona":"Zona 1 — Lleida"},{"id":294,"nombre":"MONTSERRAT BERNAT FONT","dir":"AVD SANT JORDI 17-19 OFI 114","cp":"43201.0","pob":"REUS","prov":"TARRAGONA","tel":"682298339","zona":"Zona 2 — Tarragona"},{"id":360,"nombre":"MONTSERRAT ZUÑIGA UIRBE","dir":"PRAT DE LA RIBA Nº 9 1º","cp":"43001.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"977243083","zona":"Zona 2 — Tarragona"},{"id":345,"nombre":"MRB DENTAL PROFESIONAL SLP","dir":"CALLE GRAN DE SANT ANDREU, 190 PLANTA BAJA , 2.","cp":"8030.0","pob":"BARCELONA","prov":"BARCELONA","tel":"933600891","zona":"Zona 4 — Barcelona Ciudad"},{"id":321,"nombre":"NATALIYA BEI MAKAR","dir":"RAMBLA NOVA 80 1º 1ª","cp":"43003.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"977237718","zona":"Zona 2 — Tarragona"},{"id":471,"nombre":"NEF DENTAL SLP","dir":"Carrer Mainada 3B","cp":"43893.0","pob":"ALTAFULLA","prov":"TARRAGONA","tel":"605158451","zona":"Zona 2 — Tarragona"},{"id":389,"nombre":"ODONTOLOGIA ESPECIALIZADA SAN PEDRO SLP","dir":"VIA AUGUSTA, 5 LOCAL","cp":"43840.0","pob":"SALOU","prov":"TARRAGONA","tel":"977911575","zona":"Zona 2 — Tarragona"},{"id":333,"nombre":"ODONTOMIMESIS SLP","dir":"C/ JOSEP COROLEU 125 BAIXOS","cp":"8800.0","pob":"VILANOVA I LA GELTRU","prov":"BARCELONA","tel":"938158226","zona":"Zona 3 — Barcelona Sur"},{"id":370,"nombre":"OLGA TALLON FERNANDEZ","dir":"DOS DE MAYO 300 LOCAL","cp":"8025.0","pob":"BARCELONA","prov":"BARCELONA","tel":"934357575","zona":"Zona 4 — Barcelona Ciudad"},{"id":353,"nombre":"ORAL CENTER NUÑEZ SL","dir":"CALLE CLOT, 185-189","cp":"8027.0","pob":"BARCELONA","prov":"BARCELONA","tel":"692269515","zona":"Zona 4 — Barcelona Ciudad"},{"id":464,"nombre":"ORAL STUDIO VINAROS SL","dir":"PLAZA DE LA CONSTITUCION 7 BAJOS","cp":"12500.0","pob":"VINAROS","prov":"CASTELLON","tel":"661632900","zona":"Zona 5 — Resto España"},{"id":431,"nombre":"ORTODENTAL RONDA SL","dir":"PASAJE SAN JUAN DE LA CRUZ BAJOS","cp":"29400.0","pob":"MALAGA","prov":"MALAGA","tel":"952871875","zona":"Zona 5 — Resto España"},{"id":383,"nombre":"OSSIGEN ESPAI SALUT SLP","dir":"AV/ PEDRABLANCA S/N, LOCAL 3.","cp":"8338.0","pob":"PREMIA DE DALT","prov":"BARCELONA","tel":"937517798","zona":"Zona 4 — Barcelona Ciudad"},{"id":299,"nombre":"PALLARS DENTAL S.C.P.","dir":"PLAÇA CAPDEVILA 16","cp":"25620.0","pob":"TREMP","prov":"LLEIDA","tel":"973651506","zona":"Zona 1 — Lleida"},{"id":88,"nombre":"Paloma Ojel-Jaramillo Luque","dir":"C/. Angustias Contreras Villar, 10","cp":"14011.0","pob":"CORDOBA","prov":"CORDOBA","tel":"667435597","zona":"Zona 5 — Resto España"},{"id":347,"nombre":"PATRICIA IVONNE NUÑEZ CAMARGO","dir":"CALLE FELIPE II 75","cp":"8027.0","pob":"BARCELONA","prov":"BARCELONA","tel":"678912110","zona":"Zona 4 — Barcelona Ciudad"},{"id":413,"nombre":"PEDRO SALA MILLA","dir":"PASEO SANT GERVASIO 54 ENTRESUELO 4","cp":"8022.0","pob":"BARCELONA","prov":"BARCELONA","tel":"932113190","zona":"Zona 4 — Barcelona Ciudad"},{"id":404,"nombre":"PILAR DE PABLO GONZALEZ","dir":"C/ DOCTOR TRUETA 230 PRINCIPAL 1ª","cp":"8005.0","pob":"BARCELONA","prov":"BARCELONA","tel":"932253987","zona":"Zona 4 — Barcelona Ciudad"},{"id":297,"nombre":"POLICLINICA DENTAL VIDA SL","dir":"CALLE SEGRIA, 45.","cp":"25006.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973283143","zona":"Zona 1 — Lleida"},{"id":426,"nombre":"QDENT ODONTOLOGIA INTEGRADA SLP","dir":"Av hispanidad 44 4to piso puerta 10","cp":"46520.0","pob":"PUERTO SANGUNTO","prov":"VALENCIA","tel":"618097621","zona":"Zona 5 — Resto España"},{"id":346,"nombre":"QUALITY GEISA SL","dir":"PLAÇA DEL SOL 1-2 LOCAL 4","cp":"8760.0","pob":"MARTORELL","prov":"BARCELONA","tel":"937786536","zona":"Zona 3 — Barcelona Sur"},{"id":379,"nombre":"RAFAEL MARIN SALA","dir":"C/ TINENT CORONEL SEGUES 38 BAIXOX","cp":"8770.0","pob":"SANT SADURNI D'ANOIA","prov":"BARCELONA","tel":"938911102","zona":"Zona 3 — Barcelona Sur"},{"id":334,"nombre":"RAUL LUNA BERTRAN","dir":"Rambla de Salvador Samà, 34","cp":"8800.0","pob":"VILANOVA I LA GELTRU","prov":"BARCELONA","tel":"938937070","zona":"Zona 3 — Barcelona Sur"},{"id":406,"nombre":"RAUL MONTES ARIAS","dir":"C/ JAUME I Nº 10","cp":"43500.0","pob":"TORTOSA","prov":"TARRAGONA","tel":"977511273","zona":"Zona 2 — Tarragona"},{"id":341,"nombre":"REDENTAL RRR 2009 SOCIEDAD LIMITADA PROFESIONAL","dir":"PASEO SAGASTA, 16 1º - DERECHA.","cp":"50006.0","pob":"ZARAGOZA","prov":"ZARAGOZA","tel":"976158178","zona":"Zona 5 — Resto España"},{"id":292,"nombre":"RICROL DENTAL SL","dir":"RAMBLA CATALUNYA 11 1º 3ª","cp":"43480.0","pob":"VILA-SECA","prov":"TARRAGONA","tel":"977391963","zona":"Zona 2 — Tarragona"},{"id":359,"nombre":"ROBERTO ALVARADO GODOY","dir":"PERE MARTELL 15 1º B","cp":"43001.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"977244731","zona":"Zona 2 — Tarragona"},{"id":323,"nombre":"ROCA GENOVES ODONTOLOGICS SL","dir":"Avinguda de Sant Jordi, 27","cp":"43201.0","pob":"REUS","prov":"TARRAGONA","tel":"977592234","zona":"Zona 2 — Tarragona"},{"id":365,"nombre":"ROSALIA ESPINOZA JAIMES","dir":"AVD/ GAUDI 13 1º 1ª","cp":"8025.0","pob":"BARCELONA","prov":"BARCELONA","tel":"656833607","zona":"Zona 4 — Barcelona Ciudad"},{"id":305,"nombre":"ROSER MARTORELL SOLE","dir":"AVD/ MARIA JALONG 19 BAIXOS","cp":"25310.0","pob":"AGRAMUNT","prov":"LLEIDA","tel":"973391223","zona":"Zona 1 — Lleida"},{"id":432,"nombre":"RUBIANES PORTA DENTAL SLP","dir":"PLAÇA BLAS INFANTE 1","cp":"25001.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973205540","zona":"Zona 1 — Lleida"},{"id":470,"nombre":"RUTH COLOM CAMACHO","dir":"C/EBRE 40","cp":"43700.0","pob":"EL VENDRELL","prov":"TARRAGONA","tel":"622534120","zona":"Zona 2 — Tarragona"},{"id":375,"nombre":"SAFEDENTAL SOCIEDAD LIMITADA","dir":"AVENIDA DE CATALUNYA, 20 BAJOS.","cp":"43830.0","pob":"TORREDEMBARRA","prov":"TARRAGONA","tel":"680100296","zona":"Zona 2 — Tarragona"},{"id":425,"nombre":"SATORRA BERENGUER SCP","dir":"JAUME II Nº 54","cp":"25001.0","pob":"LLEIDA","prov":"LLEIDA","tel":"973931931","zona":"Zona 1 — Lleida"},{"id":398,"nombre":"SERGI TORNE DURAN","dir":"AVD/ BALMES Nº 30","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938039232","zona":"Zona 3 — Barcelona Sur"},{"id":125,"nombre":"SILSAN ODONTOLOGIA SLU","dir":"ORIENTE 1","cp":"41110.0","pob":"BOLLULLOS DE LA MITACIÓN","prov":"SEVILLA","tel":"635791914","zona":"Zona 5 — Resto España"},{"id":326,"nombre":"SLOW DENTISTRY SL","dir":"CALLE MOSSEN SALVADOR RITORT I FAUS, 23 25.","cp":"43002.0","pob":"TARRAGONA","prov":"TARRAGONA","tel":"638805558","zona":"Zona 2 — Tarragona"},{"id":335,"nombre":"SOLSONA DENTAL SLP","dir":"C/ SANT LLORENC, 54 BAJOS.","cp":"25280.0","pob":"SOLSONA","prov":"LLEIDA","tel":"973480855","zona":"Zona 1 — Lleida"},{"id":314,"nombre":"SUBRIDERE DENTAL SL","dir":"PASSEIG VERDAGUER 55 LOCAL 10","cp":"8700.0","pob":"IGUALADA","prov":"BARCELONA","tel":"938045401","zona":"Zona 3 — Barcelona Sur"},{"id":324,"nombre":"TARREGA INVERSIONS DENTALS SL","dir":"CARME 31 BAIXOS","cp":"25300.0","pob":"TARREGA","prov":"LLEIDA","tel":"973982507","zona":"Zona 1 — Lleida"},{"id":373,"nombre":"TEETH CLINICA DENTAL SOCIEDAD CIVIL PROFESIONAL","dir":"C/ ARNUS 30","cp":"8911.0","pob":"BADALONA","prov":"BARCELONA","tel":"933894392","zona":"Zona 4 — Barcelona Ciudad"},{"id":449,"nombre":"Teresa de Jesús Cardenal Lindo","dir":"Nuestra señora de Guadalupe Nº 7","cp":"6350.0","pob":"Higuera la Real","prov":"BADAJOZ","tel":"641050096","zona":"Zona 5 — Resto España"},{"id":368,"nombre":"VASCONCELOS DENTAL CENTER SLP","dir":"CALLE ESPRONCEDA, 293 BJ PTA.2.","cp":"8018.0","pob":"BARCELONA","prov":"BARCELONA","tel":"933031950","zona":"Zona 4 — Barcelona Ciudad"},{"id":382,"nombre":"VORALDENT SL","dir":"CALLE MARINA NUMERO 338, BAJOS","cp":"8013.0","pob":"BARCELONA","prov":"BARCELONA","tel":"640337133","zona":"Zona 4 — Barcelona Ciudad"},{"id":363,"nombre":"WNCESLAO CAMPIZ GONZALEZ","dir":"AVD ALFONSO XIII 228 2º 4ª","cp":"8915.0","pob":"","prov":"BARCELONA","tel":"933880514","zona":"Zona 4 — Barcelona Ciudad"},{"id":461,"nombre":"Worldwide Venture Capital Investments S.L.","dir":"Calle Calàbria 273, entresuelo 2","cp":"8029.0","pob":"BARCELONA","prov":"BARCELONA","tel":"654183661","zona":"Zona 4 — Barcelona Ciudad"},{"id":87,"nombre":"Xavier Pont Nesta","dir":"Via Aurélia N 33-2","cp":"8206.0","pob":"SABADELL","prov":"BARCELONA","tel":"","zona":"Zona 4 — Barcelona Ciudad"},{"id":290,"nombre":"ZACARIES FORTUNY BRULL","dir":"CRISTOFOL COLOM 29 2º 1ª","cp":"43850.0","pob":"CAMABRILS","prov":"TARRAGONA","tel":"977365491","zona":"Zona 2 — Tarragona"}];
+var EST={
+  pedido:{l:'Con pedido',c:'bp',i:'🟢'},
+  stock:{l:'Stock OK',c:'bs',i:'🟡'},
+  muestrario:{l:'Muestrario',c:'bm',i:'🔵'},
+  pendiente:{l:'Pendiente',c:'bx',i:'🔴'},
+  ninguna:{l:'Sin visitar',c:'bn2',i:'⚪'}
+};
+var MEM={};
+function gd(id){
+  try{var s=localStorage.getItem('dcrm_'+id);return s?JSON.parse(s):MEM[id]||{};}
+  catch(e){return MEM[id]||{};}
+}
+function sd(id,obj){
+  MEM[id]=obj;
+  try{localStorage.setItem('dcrm_'+id,JSON.stringify(obj));}catch(e){}
+}
+function hoy(){return new Date().toISOString().split('T')[0];}
+function fmt(d){if(!d)return'';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+function fmtE(v){
+  if(!v)return'';
+  return parseFloat(v).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+}
+function tst2(m){
+  var t=document.getElementById('tst');
+  t.textContent=m;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2000);
+}
+function semana(){
+  var h=new Date(),d=h.getDay(),dl=h.getDate()-d+(d===0?-6:1);
+  var l=new Date(h);l.setDate(dl);
+  var v=new Date(l);v.setDate(l.getDate()+4);
+  return{lun:l.toISOString().split('T')[0],vie:v.toISOString().split('T')[0]};
+}
+
+var zona='todas',fE=null,fH=false,fS=false,cId=null,cEst='ninguna',cTel='';
+
+function sz(z,el){
+  zona=z;fE=null;fH=false;fS=false;
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('act');
+  el.classList.add('act');
+  document.getElementById('fch').className='fc';
+  document.getElementById('fcs').className='fc';
+  rl();
+}
+function tf(e){fE=(fE===e)?null:e;fH=false;fS=false;rl();}
+function th(){
+  fH=!fH;fS=false;fE=null;
+  document.getElementById('fch').className='fc'+(fH?' fca':'');
+  document.getElementById('fcs').className='fc';
+  rl();
+}
+function ts2(){
+  fS=!fS;fH=false;fE=null;
+  document.getElementById('fcs').className='fc'+(fS?' fcb':'');
+  document.getElementById('fch').className='fc';
+  rl();
+}
+
+function rl(){
+  var q=document.getElementById('srch').value.toLowerCase().trim();
+  var sw=semana();var td=hoy();
+  var dias={1:'Lunes',2:'Martes',3:'Miércoles',4:'Jueves',5:'Viernes'};
+  var dh=dias[new Date().getDay()]||'';
+  var list=[];
+  for(var i=0;i<C.length;i++){
+    var c=C[i];var d=gd(c.id);
+    if(zona!=='todas'&&c.zona!==zona)continue;
+    if(q&&c.nombre.toLowerCase().indexOf(q)<0&&c.pob.toLowerCase().indexOf(q)<0&&c.zona.toLowerCase().indexOf(q)<0)continue;
+    if(fE&&(d.estado||'ninguna')!==fE)continue;
+    if(fH){var ok=(d.proxima&&d.proxima===td)||(d.dia&&d.dia===dh);if(!ok)continue;}
+    if(fS){if(!d.proxima||d.proxima<sw.lun||d.proxima>sw.vie)continue;}
+    list.push(c);
+  }
+  var sp=0,ss=0,sm=0,sn=0;
+  for(var i=0;i<C.length;i++){
+    var e=gd(C[i].id).estado||'ninguna';
+    if(e==='pedido')sp++;else if(e==='stock')ss++;
+    else if(e==='muestrario')sm++;else sn++;
+  }
+  document.getElementById('stp').textContent=sp;
+  document.getElementById('sts').textContent=ss;
+  document.getElementById('stm').textContent=sm;
+  document.getElementById('stn').textContent=sn;
+  document.getElementById('bn').textContent=list.length;
+
+  var ord={ninguna:0,pendiente:1,muestrario:2,stock:3,pedido:4};
+  list.sort(function(a,b){
+    var da=gd(a.id),db=gd(b.id);
+    var ea=da.estado||'ninguna',eb=db.estado||'ninguna';
+    if(ord[ea]!==ord[eb])return ord[ea]-ord[eb];
+    if(da.proxima&&db.proxima)return da.proxima.localeCompare(db.proxima);
+    if(da.proxima)return -1;if(db.proxima)return 1;
+    return a.nombre.localeCompare(b.nombre);
+  });
+
+  var el=document.getElementById('clist');
+  if(!list.length){
+    el.innerHTML='<div class="empty">🔍<br><br>No hay clientes con este filtro</div>';
+    return;
+  }
+  var html='';
+  for(var i=0;i<list.length;i++){
+    var c=list[i];var d=gd(c.id);
+    var e=d.estado||'ninguna';var est=EST[e];
+    var vc=e==='pedido'?'vp':e==='stock'?'vs':e==='muestrario'?'vm':e==='pendiente'?'vx':'';
+    var pt='';
+    if(d.proxima){
+      var df=Math.ceil((new Date(d.proxima)-new Date(td))/86400000);
+      if(df<=0)pt='<span class="ptag pth">⚠️ Vencida</span>';
+      else if(df<=3)pt='<span class="ptag ptp">En '+df+'d</span>';
+      else pt='<span class="ptag pto">'+fmt(d.proxima)+'</span>';
+    }
+    var zn=c.zona.indexOf('—')>-1?c.zona.split('—')[1].trim():c.zona;
+    var imp=d.importe?'<span class="ic imp">€ '+fmtE(d.importe)+'</span>':'';
+    var dia=d.dia?'<span class="ic">📆 '+d.dia+'</span>':'';
+    var hor=d.hora?'<span class="ic">⏰ '+d.hora+'</span>':'';
+    var fec=d.fecha?'<span class="ic">📅 '+fmt(d.fecha)+'</span>':'';
+    var np=d.nota?'<span class="ic" style="color:#333;flex:1">'+d.nota.substring(0,50)+(d.nota.length>50?'…':'')+'</span>':'';
+    html+='<div class="card '+vc+'" onclick="od('+c.id+')">'
+      +'<div class="ct"><div class="cn">'+c.nombre+'</div>'
+      +'<div class="cbg '+est.c+'">'+est.i+' '+est.l+'</div></div>'
+      +'<div class="cm"><span class="zc">'+zn+'</span><span>📍 '+c.pob+'</span>'+pt+'</div>'
+      +'<div class="cbot">'+fec+hor+dia+imp+np+'</div>'
+      +'</div>';
+  }
+  el.innerHTML=html;
+}
+
+function od(id){
+  cId=id;
+  var c=null;
+  for(var i=0;i<C.length;i++){if(C[i].id===id){c=C[i];break;}}
+  var d=gd(id);
+  cEst=d.estado||'ninguna';
+  cTel=(c.tel||'').replace(/[^0-9]/g,'');
+  document.getElementById('pnm').textContent=c.nombre;
+  document.getElementById('psb').textContent=c.pob+' · '+c.prov+' · '+c.zona;
+  document.getElementById('dfe').value=d.fecha||'';
+  document.getElementById('dho').value=d.hora||'';
+  document.getElementById('dpr').value=d.proxima||'';
+  document.getElementById('dno').value=d.nota||'';
+  document.getElementById('ddi').value=d.dia||'';
+  document.getElementById('dimp').value=d.importe||'';
+  document.getElementById('din').innerHTML=
+    '<div class="ir"><span class="ii">📞</span><span class="iv">'+(c.tel||'Sin teléfono')+'<small>Teléfono</small></span></div>'
+    +'<div class="ir"><span class="ii">📍</span><span class="iv">'+c.dir+'<small>'+c.pob+' '+c.cp+'</small></span></div>'
+    +'<div class="ir"><span class="ii">🗂️</span><span class="iv">'+c.zona+'</span></div>';
+  ueb();
+  var hist=d.historial||[];
+  var hw=document.getElementById('hw');
+  if(hist.length){
+    hw.style.display='block';
+    var hh='';
+    for(var i=hist.length-1;i>=0;i--){
+      var h=hist[i];
+      hh+='<div class="hit"><div class="htop">'
+        +'<span class="hdt">'+fmt(h.fecha)+' '+(h.hora||'')+'</span>'
+        +(h.importe?'<span class="him">'+fmtE(h.importe)+'</span>':'')
+        +'</div><div class="hes">'+(EST[h.estado]||EST.ninguna).i+' '+(EST[h.estado]||EST.ninguna).l+'</div>'
+        +(h.nota?'<div class="hno">'+h.nota+'</div>':'')
+        +'</div>';
+    }
+    document.getElementById('hist').innerHTML=hh;
+  } else hw.style.display='none';
+  document.getElementById('ov').classList.add('show');
+  document.getElementById('pan').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function cd(){
+  document.getElementById('ov').classList.remove('show');
+  document.body.style.overflow='';
+  cId=null;
+}
+function se(e){cEst=e;ueb();}
+function ueb(){
+  var m={pedido:'ep',stock:'es',muestrario:'em',pendiente:'ex2'};
+  var ids=['ebp','ebs','ebm','ebx'];
+  var keys=['pedido','stock','muestrario','pendiente'];
+  for(var i=0;i<ids.length;i++){
+    var b=document.getElementById(ids[i]);
+    b.className='eb'+(cEst===keys[i]?' '+m[keys[i]]:'');
+  }
+}
+function grd(){
+  if(!cId)return;
+  var d=gd(cId)||{};
+  var fe=document.getElementById('dfe').value;
+  var ho=document.getElementById('dho').value;
+  var pr=document.getElementById('dpr').value;
+  var no=document.getElementById('dno').value.trim();
+  var di=document.getElementById('ddi').value;
+  var im=document.getElementById('dimp').value;
+  if(fe||no||im||cEst!=='ninguna'){
+    var h=d.historial||[];
+    h.push({estado:cEst,fecha:fe||hoy(),hora:ho,nota:no,importe:im});
+    d.historial=h;
+  }
+  d.estado=cEst;d.fecha=fe;d.hora=ho;d.proxima=pr;d.nota=no;d.dia=di;d.importe=im;
+  sd(cId,d);cd();rl();tst2('✅ Visita guardada');
+}
+function lm(){if(cTel)window.location.href='tel:'+cTel;else tst2('Sin teléfono');}
+function wa(){
+  if(cTel)window.open('https://wa.me/34'+cTel.replace(/^0+/,''),'_blank');
+  else tst2('Sin teléfono');
+}
+function exC(){
+  if(!cId)return;
+  var c=null;for(var i=0;i<C.length;i++){if(C[i].id===cId){c=C[i];break;}}
+  var d=gd(cId);
+  var hist=(d.historial||[]).slice(-5).reverse();
+  var tot=0;
+  for(var i=0;i<hist.length;i++){if(hist[i].estado==='pedido')tot+=parseFloat(hist[i].importe||0);}
+  var t='FICHA CLIENTE — DGD DIAGOD
+══════════════════════
+';
+  t+='🏥 '+c.nombre+'
+📍 '+c.pob+', '+c.prov+'
+📞 '+c.tel+'
+🗂️ '+c.zona+'
+
+';
+  t+='ESTADO: '+(EST[d.estado||'ninguna'].l)+'
+';
+  if(d.dia)t+='Día habitual: '+d.dia+'
+';
+  if(d.proxima)t+='Próxima visita: '+fmt(d.proxima)+'
+';
+  if(d.nota)t+='
+📝 '+d.nota+'
+';
+  if(hist.length){
+    t+='
+ÚLTIMAS VISITAS:
+';
+    for(var i=0;i<hist.length;i++){
+      var h=hist[i];
+      t+='  '+fmt(h.fecha)+' '+(h.hora||'')+' — '+(EST[h.estado]||EST.ninguna).l;
+      if(h.importe)t+=' — '+fmtE(h.importe);
+      if(h.nota)t+='
+  📝 '+h.nota;
+      t+='
+';
+    }
+    if(tot>0)t+='
+💰 Total: '+fmtE(tot)+'
+';
+  }
+  seExp('Ficha: '+c.nombre,t);
+}
+function exS(){
+  var sw=semana();
+  var dias=['Lunes','Martes','Miércoles','Jueves','Viernes'];
+  var pd={};for(var i=0;i<dias.length;i++)pd[dias[i]]=[];
+  for(var i=0;i<C.length;i++){
+    var c=C[i];var d=gd(c.id);
+    var enS=(d.proxima&&d.proxima>=sw.lun&&d.proxima<=sw.vie)||(d.dia&&dias.indexOf(d.dia)>=0);
+    if(!enS)continue;
+    var dia=d.dia&&dias.indexOf(d.dia)>=0?d.dia:'Lunes';
+    pd[dia].push({c:c,d:d});
+  }
+  var t='AGENDA SEMANAL — DGD
+Semana: '+fmt(sw.lun)+' al '+fmt(sw.vie)+'
+══════════════════════
+
+';
+  var tot=0,totE=0;
+  for(var i=0;i<dias.length;i++){
+    var dia=dias[i];var items=pd[dia];
+    if(!items.length)continue;
+    t+='📆 '+dia.toUpperCase()+'
+';
+    for(var j=0;j<items.length;j++){
+      var c=items[j].c;var d=items[j].d;
+      t+='  🔸 '+c.nombre+' ('+c.pob+')
+     '+(EST[d.estado||'ninguna'].l);
+      if(d.hora)t+=' · '+d.hora;
+      if(d.importe)t+=' · '+fmtE(d.importe);
+      t+='
+';
+      if(d.nota)t+='     📝 '+d.nota+'
+';
+      tot++;totE+=parseFloat(d.importe||0);
+    }
+    t+='
+';
+  }
+  t+='══════════════════════
+📊 '+tot+' visitas';
+  if(totE>0)t+=' · 💰 '+fmtE(totE);
+  seExp('Agenda semana '+fmt(sw.lun),t);
+}
+function seExp(title,txt){
+  document.getElementById('ett').textContent=title;
+  document.getElementById('etx').textContent=txt;
+  document.getElementById('eov').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function ce2(){
+  document.getElementById('eov').classList.remove('show');
+  document.body.style.overflow='';
+}
+function cp(){
+  var t=document.getElementById('etx').textContent;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(t).then(function(){tst2('📋 Copiado');}).catch(function(){fb(t);});
+  } else fb(t);
+}
+function fb(t){
+  var ta=document.createElement('textarea');ta.value=t;
+  ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');tst2('📋 Copiado');}catch(e){}
+  document.body.removeChild(ta);
+}
+function ew2(){
+  window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('etx').textContent),'_blank');
+}
+rl();
+</script>
+</body>
+</html>
